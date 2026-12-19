@@ -146,31 +146,34 @@ This repository contains the complete Sailfish OS hardware adaptation, kernel pa
 
 ---
 
+## Downloads & Release Artifacts
+
+| Artifact | File Name | Size | SHA256 Checksum |
+| :--- | :--- | :--- | :--- |
+| **Recovery Flashable Zip** | `sailfishos-X01BD-5.1.0.11-recovery-flashable.zip` | ~539 MB | `ce563db544510bd6ea1450571388aab04159bb5d0d2b00e1235345944d20a405` |
+| **Standalone Boot Image** | `boot.img` | 15 MB | `33bdf3d4185441fe0526de5f4ee111b47600d7adb06d0fd68602f9fad7b32ce2` |
+
+---
+
 ## Flashing & Installation Guide
 
 ### Prerequisites
 1. **Unlocked Bootloader**: Ensure your ASUS Zenfone Max Pro M2 bootloader is unlocked.
-2. **Recovery**: TWRP 3.5+ or OrangeFox / PBRP installed.
-3. **Stock Firmware Base**: Ensure your device has been upgraded to the latest ASUS stock firmware (Version `WW-17.2018.2012.438` or `087`) to ensure current modem, DSP, and bootloader firmware partitions.
-4. **LineageOS 18.1 Base**: You must have a compatible LineageOS 18.1 (`Android 11`) vendor image flashed to `/vendor`.
+2. **Recovery**: TWRP 3.5+, OrangeFox, or PitchBlack Recovery (PBRP) installed.
+3. **Stock Firmware Base**: Ensure your device has stock ASUS firmware (Version `WW-17.2018.2012.438` or `087`) on the underlying partitions for modem, DSP, and bootloader firmware.
+4. **LineageOS 18.1 Base**: A compatible LineageOS 18.1 (`Android 11`) build flashed to provide the `/vendor` and base hal layer.
 
-### Installation Steps
+### One-Step Recovery Installation
 1. Boot into recovery (Hold **Volume Down + Power**).
 2. Perform a **Wipe**:
-   - Wipe `System`, `Data`, `Cache`, and `Dalvik / ART Cache`.
-   - *(Optional but recommended for clean install)*: Format `Data`.
-3. Flash the **LineageOS 18.1 base build** (or compatible vendor zip for X01BD).
-4. Flash the **Sailfish OS adaptation package**:
-   ```bash
-   adb push sailfishos-X01BD-5.1.0.11.zip /sdcard/
-   ```
-   Install the zip from the recovery menu.
-5. Flash the **Sailfish OS rootfs release**:
-   ```bash
-   adb push sfos-rootfs-5.1.0.11-X01BD.zip /sdcard/
-   ```
-   Install the zip from the recovery menu.
-6. Reboot to System. The device will show the ASUS bootloader splash for ~3 seconds, followed immediately by the Sailfish OS boot splash, transitioning into the initial setup wizard and lockscreen.
+   - Wipe `System`, `Vendor`, `Data`, `Cache`, and `Dalvik / ART Cache`.
+   - *(Recommended for first install)*: Select **Format Data** (type `yes`) to ensure clean unencrypted `ext4` storage.
+3. Flash the **LineageOS 18.1** base zip (to populate `/system` and `/vendor`).
+4. Flash **`sailfishos-X01BD-5.1.0.11-recovery-flashable.zip`**:
+   - In TWRP, tap **Install** -> Select `sailfishos-X01BD-5.1.0.11-recovery-flashable.zip`.
+   - Swipe to confirm flash.
+   - The universal update-binary will automatically extract the complete configured rootfs into `/data/.stowaways/sailfishos`, setup mount points, and flash `boot.img` (including bootsplash and battery fixes) to `/dev/block/bootdevice/by-name/boot`.
+5. Reboot to System. The device will display the initial ASUS splash for ~3 seconds, followed immediately by the native Sailfish OS boot splash, leading straight into the setup wizard and lockscreen.
 
 ---
 
