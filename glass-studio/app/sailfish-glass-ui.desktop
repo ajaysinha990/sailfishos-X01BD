@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Glass Studio
+Icon=sailfish-glass-ui
+Exec=/usr/bin/sailfish-glass-ui
+Comment=Customize frosted glass opacity, blur and modern UI
+Categories=System;Settings;
+
+[X-Sailjail]
+Sandboxing=Disabled

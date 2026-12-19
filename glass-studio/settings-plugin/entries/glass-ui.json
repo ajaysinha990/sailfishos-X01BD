@@ -1,0 +1,14 @@
+{
+    \"entries\": [
+        {
+            \"path\": \"system_settings/look_and_feel/glass_ui\",
+            \"title\": \"Glass Studio\",
+            \"type\": \"page\",
+            \"icon\": \"image://theme/icon-m-display\",
+            \"order\": 250,
+            \"params\": {
+                \"source\": \"/usr/share/jolla-settings/pages/glass-ui/glass-ui.qml\"
+            }
+        }
+    ]
+}

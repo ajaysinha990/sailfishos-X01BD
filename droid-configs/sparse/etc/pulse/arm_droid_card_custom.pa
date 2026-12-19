@@ -1,0 +1,1 @@
+load-module module-droid-card rate=48000 config=/etc/pulse/audio_policy_configuration.xml use_legacy_stream_set_parameters=true

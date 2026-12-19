@@ -1,0 +1,28 @@
+--- a/usr/share/lipstick-jolla-home-qt5/compositor.qml
++++ b/usr/share/lipstick-jolla-home-qt5/compositor.qml
+@@ -126,6 +126,7 @@
+     property bool currentAlarm
+ 
+     property bool volumeWarningVisible
++    property bool volumeBarVisible
+ 
+     property bool powerKeyPressed
+ 
+@@ -653,7 +654,7 @@
+                         && (topMenuLayer.exposed
+                             || launcherLayerItem.exposed
+                             || unresponsiveApplicationDialog.windowVisible
+-                            || root.volumeWarningVisible))
++                            || root.volumeWarningVisible || root.volumeBarVisible || root.notificationPreviewVisible))
+                     || (!applicationBlurSource.blur
+                         && !lockscreenBlurSource.blur
+                         && ((dialogLayerItem.exposed && dialogLayerItem.renderDialogBackground)
+@@ -1016,7 +1017,7 @@
+                 blur: (topMenuLayer.exposed
+                         || launcherLayerItem.exposed
+                         || unresponsiveApplicationDialog.windowVisible
+-                        || root.volumeWarningVisible)
++                        || root.volumeWarningVisible || root.volumeBarVisible || root.notificationPreviewVisible)
+                     && (appLayerItem.opaqueAndMapped
+                         || cameraLayerItem.opaqueAndMapped
+                         || alarmLayerItem.opaqueAndMapped

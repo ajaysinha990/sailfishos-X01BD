@@ -1,0 +1,3 @@
+module Sailfish.Glass
+singleton GlassStyle 1.0 GlassStyle.qml
+GlassCard 1.0 GlassCard.qml

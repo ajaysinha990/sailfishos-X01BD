@@ -1,0 +1,92 @@
+--- a/usr/share/lipstick-jolla-home-qt5/volumecontrol/VolumeControl.qml
++++ b/usr/share/lipstick-jolla-home-qt5/volumecontrol/VolumeControl.qml
+@@ -13,6 +13,7 @@
+ import com.jolla.lipstick 0.1
+ import QtFeedback 5.0
+ import "../systemwindow"
++import "../backgrounds"
+ 
+ SystemWindow {
+     id: volumeBar
+@@ -58,12 +59,10 @@
+         }
+     }
+ 
+-    property color _foregroundColor: controllingMedia && (volumeControl.volume > volumeControl.safeVolume)
+-                                    ? Theme.highlightDimmerColor
+-                                    : Theme.primaryColor
++    property color _foregroundColor: Theme.primaryColor
+     property color _backgroundColor: controllingMedia && (volumeControl.volume > volumeControl.safeVolume)
+-                                     ? Theme.primaryColor
+-                                     : Theme.secondaryHighlightColor
++                                     ? "#FF6B4A"
++                                     : Theme.highlightColor
+ 
+     Behavior on _foregroundColor { ColorAnimation { } }
+     Behavior on _backgroundColor { ColorAnimation { } }
+@@ -78,6 +77,7 @@
+ 
+     Component.onCompleted: {
+         Lipstick.compositor.volumeWarningVisible = Qt.binding(function (){ return loader.active })
++        Lipstick.compositor.volumeBarVisible = Qt.binding(function (){ return volumeBar.state !== "" || volumeControl.windowVisible })
+     }
+ 
+     ProfileControl {
+@@ -132,14 +132,20 @@
+                 + (Screen.hasCutouts && Lipstick.compositor.topmostWindowOrientation === Qt.PortraitOrientation
+                    ? Screen.topCutout.height : 0)
+         y: -height
++        clip: true
+ 
+-        Rectangle {
++        MenuBackground {
+             anchors.fill: parent
+-            color: Theme.overlayBackgroundColor
+-            opacity: Theme.opacityOverlay
++            color: Theme.rgba(Theme.overlayBackgroundColor, 0.34)
+         }
+ 
+         Rectangle {
++            anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
++            height: Math.max(1, Math.round(Theme.pixelRatio))
++            color: Theme.rgba(Theme.primaryColor, 0.16)
+         }
+ 
+         Rectangle {
+             id: volumeRect
+ 
+             objectName: "volumeRect"
+@@ -171,17 +177,32 @@
+                 topMargin: Theme.paddingSmall/2
+                 bottom: parent.bottom
+                 bottomMargin: Theme.paddingSmall/2
+-                left: parent.left
+             }
+ 
+-            width: volumeArea.width * widthFraction
++            x: -Theme.paddingSmall
++            width: widthFraction > 0.001 ? (volumeArea.width * widthFraction + Theme.paddingSmall) : 0
++            radius: Theme.paddingSmall
++            visible: width > Theme.paddingSmall
++            clip: true
+ 
+             Behavior on widthFraction {
+                 enabled: !showContinuousVolume && !disableSmoothChange
+                 NumberAnimation { easing.type: Easing.OutSine }
+             }
+ 
+-            color: _backgroundColor
++            color: Qt.rgba(_backgroundColor.r, _backgroundColor.g, _backgroundColor.b, 0.38)
++            border.width: Math.max(1, Math.round(Theme.pixelRatio))
++            border.color: Qt.rgba(_backgroundColor.r, _backgroundColor.g, _backgroundColor.b, 0.68)
++
++            Rectangle {
++                anchors.fill: parent
++                radius: parent.radius
++                gradient: Gradient {
++                    GradientStop { position: 0.0; color: Theme.rgba("#ffffff", 0.22) }
++                    GradientStop { position: 0.45; color: Theme.rgba("#ffffff", 0.05) }
++                    GradientStop { position: 1.0; color: Theme.rgba("#000000", 0.08) }
++                }
++            }
+         }

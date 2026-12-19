@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+import ctypes, os, sys
+
+if 'QT_QPA_PLATFORM' not in os.environ and 'WAYLAND_DISPLAY' in os.environ:
+    os.environ['QT_QPA_PLATFORM'] = 'wayland'
+elif 'QT_QPA_PLATFORM' not in os.environ:
+    os.environ['QT_QPA_PLATFORM'] = 'wayland'
+
+lib = ctypes.CDLL('libsailfishapp.so.1')
+lib._ZN11SailfishApp4mainERiPPc.argtypes = [ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_char_p)]
+lib._ZN11SailfishApp4mainERiPPc.restype = ctypes.c_int
+
+args = [b'sailfish-glass-ui'] + [a.encode('utf-8') for a in sys.argv[1:]]
+argc = ctypes.c_int(len(args))
+argv = (ctypes.c_char_p * (len(args) + 1))(*args, None)
+sys.exit(lib._ZN11SailfishApp4mainERiPPc(ctypes.byref(argc), argv))

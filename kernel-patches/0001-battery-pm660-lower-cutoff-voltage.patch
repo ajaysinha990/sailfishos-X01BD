@@ -1,0 +1,13 @@
+diff --git a/arch/arm/boot/dts/qcom/X01BD/msm-pm660-overlay.dtsi b/arch/arm/boot/dts/qcom/X01BD/msm-pm660-overlay.dtsi
+index 8f5d2295..9929d602 100644
+--- a/arch/arm/boot/dts/qcom/X01BD/msm-pm660-overlay.dtsi
++++ b/arch/arm/boot/dts/qcom/X01BD/msm-pm660-overlay.dtsi
+@@ -74,7 +74,7 @@
+ 
+ &pm660_fg {
+ 	qcom,fg-esr-timer-asleep = <160 256>;
+-	qcom,fg-cutoff-voltage = <3400>;
++	qcom,fg-cutoff-voltage = <3200>;
+ 	qcom,fg-empty-voltage = <2800>;
+ 	qcom,fg-esr-tight-filter-micro-pct = <20000>;
+ 	qcom,fg-esr-broad-filter-micro-pct = <25000>;

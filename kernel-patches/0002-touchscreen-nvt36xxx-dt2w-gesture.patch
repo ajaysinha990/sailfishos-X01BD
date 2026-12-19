@@ -1,0 +1,22 @@
+diff --git a/drivers/input/touchscreen/NVT_Touch_X01BD/nt36xxx.c b/drivers/input/touchscreen/NVT_Touch_X01BD/nt36xxx.c
+index 6e5a796b..d492a862 100644
+--- a/drivers/input/touchscreen/NVT_Touch_X01BD/nt36xxx.c
++++ b/drivers/input/touchscreen/NVT_Touch_X01BD/nt36xxx.c
+@@ -243,7 +243,7 @@ const uint16_t touch_key_array[TOUCH_KEY_NUM] = {
+ #define GESTURE_EVENT_SWIPE_DOWN	KEY_TP_GESTURE_SWIPE_DOWN
+ #define GESTURE_EVENT_SWIPE_LEFT	KEY_TP_GESTURE_SWIPE_LEFT
+ #define GESTURE_EVENT_SWIPE_RIGHT	KEY_TP_GESTURE_SWIPE_RIGHT
+-#define GESTURE_EVENT_DOUBLE_CLICK	KEY_WAKEUP
++#define GESTURE_EVENT_DOUBLE_CLICK	KEY_POWER
+ 
+ const uint16_t gesture_key_array[] = {
+ 	GESTURE_EVENT_C,  //GESTURE_WORD_C
+@@ -268,7 +268,7 @@ static uint8_t bTouchIsAwake = 0;
+ #if WAKEUP_GESTURE
+ #define NVT_GESTURE_MODE "tpd_gesture"
+ 
+-static long gesture_mode = 0;
++static long gesture_mode = 0x1FF;
+ 
+ static ssize_t nvt_gesture_mode_get_proc(struct file *file,
+                         char __user *buffer, size_t size, loff_t *ppos)

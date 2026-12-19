@@ -1,0 +1,4 @@
+service hybris_netd /usr/libexec/droid-hybris/system/bin/hybris_netd
+    class hal
+    user root
+    group root system inet net_admin

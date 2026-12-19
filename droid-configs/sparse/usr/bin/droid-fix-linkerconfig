@@ -1,0 +1,72 @@
+#!/bin/sh
+CFG="/linkerconfig/ld.config.txt"
+DIR_LINE="dir.system = /usr/libexec/droid-hybris/system/bin/"
+
+patch_cfg() {
+    [ -s "$CFG" ] || return 1
+    grep -q "com_android_art" "$CFG" || return 1
+    if ! grep -Fxq "$DIR_LINE" "$CFG"; then
+        TMP="${CFG}.tmp"
+        printf '%s\n' "$DIR_LINE" | cat - "$CFG" > "$TMP" && chmod 0644 "$TMP" && mv "$TMP" "$CFG"
+        return 0
+    fi
+    return 2
+}
+
+ensure_services() {
+    if [ "$1" = "force" ] || ! /system/bin/service check media.camera 2>/dev/null | grep -q "found$"; then
+        /system/bin/setprop ctl.restart minimedia
+        /system/bin/setprop ctl.restart minisf
+        j=0
+        while [ $j -lt 20 ]; do
+            if /system/bin/service check media.camera 2>/dev/null | grep -q "found$"; then
+                break
+            fi
+            j=$((j + 1))
+            sleep 0.5
+        done
+    fi
+}
+
+case "${1:-}" in
+    --watch)
+        k=0
+        while [ $k -lt 60 ]; do
+            st=$(/system/bin/getprop apexd.status 2>/dev/null)
+            if [ "$st" = "ready" ]; then
+                sleep 1
+                patch_cfg
+                ensure_services check
+                exit 0
+            fi
+            k=$((k + 1))
+            sleep 0.5
+        done
+        exit 0
+        ;;
+esac
+
+rc=1
+i=0
+while [ $i -lt 40 ]; do
+    patch_cfg
+    rc=$?
+    if [ $rc -eq 0 ] || [ $rc -eq 2 ]; then
+        break
+    fi
+    i=$((i + 1))
+    sleep 0.5
+done
+
+if [ "$rc" -eq 0 ]; then
+    ensure_services force
+else
+    ensure_services check
+fi
+
+st=$(/system/bin/getprop apexd.status 2>/dev/null)
+if [ "$st" != "ready" ]; then
+    setsid /usr/bin/droid-fix-linkerconfig --watch </dev/null >/dev/null 2>&1 &
+fi
+
+exit 0

@@ -1,0 +1,3 @@
+HYBRIS_USE_VENDOR_NAMESPACE=yes
+AUDIOSYSTEM_PASSTHROUGH_TYPE=qti
+CONFIG="-n --file=/etc/pulse/default_sailfish.pa"
