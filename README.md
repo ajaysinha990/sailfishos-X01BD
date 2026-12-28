@@ -1,248 +1,184 @@
-# Sailfish OS 5.1.0.11 for Asus Zenfone Max Pro M2 (X01BD)
+# Sailfish OS 5.1.0.11 (Pispala) for ASUS ZenFone Max Pro M2 (X01BD / ZB631KL, SDM660)
 
-[![Sailfish OS](https://img.shields.io/badge/Sailfish%20OS-5.1.0.11%20(cbeta)-blue.svg)](https://sailfishos.org/)
+[![Sailfish OS](https://img.shields.io/badge/Sailfish%20OS-5.1.0.11%20(Pispala)-blue.svg)](https://sailfishos.org/)
 [![Android Base](https://img.shields.io/badge/Android%20Base-LineageOS%2018.1%20(Android%2011%20%2F%20API%2030)-green.svg)](https://github.com/LineageOS)
-[![Kernel](https://img.shields.io/badge/Linux%20Kernel-4.4.261--perf%2B-orange.svg)](https://android.googlesource.com/kernel/msm/)
+[![Kernel](https://img.shields.io/badge/Linux%20Kernel-4.4.261--perf%2B%20(sdm660)-orange.svg)](https://github.com/LineageOS/android_kernel_asus_sdm660)
 [![Architecture](https://img.shields.io/badge/Architecture-aarch64-brightgreen.svg)](https://en.wikipedia.org/wiki/AArch64)
+[![Release](https://img.shields.io/github/v/release/ajaysinha990/sailfishos-X01BD?label=Release)](https://github.com/ajaysinha990/sailfishos-X01BD/releases/tag/v5.1.0.11-X01BD)
 
-This repository contains the complete Sailfish OS hardware adaptation, kernel patches, custom HAL daemons, configuration files, Glass Studio Liquid UI enhancements, and bootsplash implementation for the **ASUS Zenfone Max Pro M2** (`ASUS_X01BD` / `sdm660`).
+Unofficial community **Sailfish OS 5.1.0.11 (Pispala)** hardware adaptation built with **HADK** / **libhybris** for the **ASUS ZenFone Max Pro M2** (`X01BD` / `ZB630KL` / `ZB631KL`, Qualcomm **SDM660**).
+
+> **Note:** This is a community port built on top of LineageOS 18.1 (Android 11 / API 30). Configuration values below were verified against both this repository and a live booted `X01BD` running `final_boot.img` (`sha256: 33bdf3d4185441fe...`).
 
 ---
 
-## Device & Platform Specifications
+## Overview
 
-| Item | Details |
+| Property | Value (Verified on Repo & Live Device) |
 | :--- | :--- |
-| **Device Model** | ASUS Zenfone Max Pro M2 (`ZB630KL` / `ZB631KL`) |
-| **Codename** | `X01BD` |
-| **Chipset** | Qualcomm Snapdragon 660 (`sdm660`) Octa-Core Kryo 260 @ 2.2 GHz |
+| **Device** | ASUS ZenFone Max Pro (M2) (`ZB630KL` / `ZB631KL`) |
+| **Codename** | `X01BD` (`ASUS_X01BD`, `ASUS_X01BD_1`, model `ASUS_X01BDA`) |
+| **SoC** | Qualcomm Snapdragon 660 (`SDM660`) — 4× 2.2 GHz Kryo 260 Gold + 4× 1.8 GHz Kryo 260 Silver |
 | **GPU** | Adreno 512 |
-| **Base Android Version** | **LineageOS 18.1** (`android-11.0.0_r48`, Android 11 / R, API Level 30) |
-| **Sailfish OS Version** | **5.1.0.11** (`cbeta`, `aarch64`) |
-| **Linux Kernel** | `4.4.261-perf+` (`aarch64`) |
-| **Display** | 6.26" IPS LCD, 1080 x 2280 pixels, 19:9 ratio (403 ppi) |
-| **Battery** | 5000 mAh Li-Po / PM660 Fuel Gauge |
+| **RAM / Storage** | 3 / 4 / 6 GB LPDDR4X; 32 / 64 GB eMCP; dedicated microSD (up to 1 TB) |
+| **Display** | 6.26" IPS LCD, 1080 × 2280 (19:9, ~403 ppi, `pixel_ratio 1.75`, panel `qcom,mdss_dsi_nt36672ah_1080p_video_kd`) |
+| **Cameras** | Rear: 12 MP f/1.8 (IMX486) + 5 MP f/2.4; Front: 13 MP f/2.0 |
+| **Battery** | 5000 mAh Li-Po (PM660 FG; `charge_full=4884000`, `qcom,fg-cutoff-voltage=3200 mV`, `qcom,fg-empty-voltage=2800 mV`) |
+| **Sailfish OS Version** | **5.1.0.11 (Pispala)**, `aarch64`, `SAILFISH_FLAVOUR=release`, `SAILFISH_BUILD=11` |
+| **Android / HAL Base** | **LineageOS 18.1** (`18.1-20261001-microG-X01BD`, Android **11**, build `RQ3A.211001.001`, API `30`, system patch `2024-02-05`, vendor patch `2020-12-05`) |
+| **Vendor Fingerprint** | `asus/WW_X01BD/ASUS_X01BD_1:10/QKQ1/17.2018.2012.434-20201203:user/release-keys` |
+| **Kernel** | `Linux 4.4.261-perf+ #10 SMP PREEMPT Mon Dec 14 13:14:46 UTC 2026 aarch64` (`LineageOS/android_kernel_asus_sdm660`, `lineage-18.1` + `kernel-patches/`) |
+| **Tested Firmware / Modem** | `SDM660.LA.3.0-30092-STD.PROD-1.193801.1` (`2020-08-26`), modem `MPSS.AT.3.1-00784-SDM660_GEN_PACK-1`, wlan `WLAN.HL.1.0.1.c2-00531-QCAHLSWMTPLZ-1`, btfm `BTFM.CHE.2.1.1.c2-00182-QCACHROMZ-1` |
+| **SELinux** | Permissive (`/sys/fs/selinux/enforce = 0`) |
+| **Shipped Android** | 8.1.0 |
 
 ---
 
-## Hardware Support & Status Matrix
+## Hardware Status Table
 
-| Subsystem | Status | Notes |
+Verified against the live booted `X01BD` device (daemons, sysfs, device tree, mounts) and maintainer confirmation.
+
+| Subsystem | Status | Details |
 | :--- | :---: | :--- |
-| **Display & Backlight** | **Working** | Native 1080x2280 resolution, smooth Adreno 512 HWC & Wayland compositing. |
-| **Touchscreen** | **Working** | Novatek `nt36xxx` multi-touch driver, responsive gestures. |
-| **Double Tap to Wake** | **Working** | Driver patched to emit `KEY_POWER` (`0x1FF` gesture mode) + MCE integration. |
-| **Cellular Voice & SMS** | **Working** | Dual-SIM Dual-Standby (DSDS) via Qualcomm QTI RIL and oFono. |
-| **Mobile Data (4G LTE)** | **Working** | Routed via custom native `hybris_netd` HIDL broker (`INetd::createOemNetwork`). |
-| **Wi-Fi** | **Working** | `wlan0` (2.4 GHz 802.11 b/g/n via `prima` / `wlan` driver). ConnMan wlan1 filter applied. |
-| **Bluetooth** | **Working** | BlueZ 5 + Bluebinder HIDL retry patch, A2DP audio streaming & pairing. |
-| **Audio & Media** | **Working** | Earpiece, loudspeaker, and 3.5mm headset jack with microphone routed via custom PulseAudio policy. |
-| **Sensors** | **Working** | STK3x3x Ambient Light Sensor (`stk3x3x-light`) & Proximity sensor (`stk3x3x-proximity`). |
-| **Vibrator / Haptics** | **Working** | Native timed vibrator support via QPNP haptics HAL. |
-| **Flashlight / Torch** | **Working** | Dual-LED flashlight via `/sys/class/leds/led:torch_0` and `led:torch_1`. |
-| **Camera** | **Working** | DroidMedia integration for Sony IMX486 sensor (rear & front camera stills/recording). |
-| **Battery & Charging** | **Working** | PM660 fuel gauge cutoff voltage lowered to 3200 mV to eliminate cliff drops on new replacement cells. |
-| **GPS / GNSS** | **Working** | Qualcomm GNSS stack with GeoClue positioning. |
-| **USB Connectivity** | **Working** | MTP file transfer, ADB debugging, USB tethering, and RNDIS Developer Mode. |
-| **Boot Splash** | **Working** | Custom Linux initrd framebuffer takeover (`fb_splash`) displaying the native Sailfish OS logo. |
-| **Waydroid (Android Apps)**| **Working** | LineageOS 17.1/18.1 container with custom fixed-volume RRO overlay preventing audio distortion. |
-| **Glass Studio UI** | **Working** | Custom liquid frosted-glass UI theme, GPU compositor blur, and live control center. |
-| **Fingerprint Scanner** | *In Progress* | CDFinger / Goodix fingerprint HAL binding in development. |
-| **VoLTE (IMS)** | *Operator Dependent* | CSFB voice fallback works seamlessly; IMS registration varies by carrier profile. |
+| **Boot** | **Working** | `final_boot.img` (`sha256: 33bdf3d4...`) with initrd `fb_splash` Sailfish OS logo after the signed ABL ASUS logo. Rootfs mounted from `/dev/mmcblk0p67` (`ext4`); `/system_root` (`mmcblk0p13`) & `/vendor` (`mmcblk0p14`) mounted `ro` `ext4`. |
+| **Display** | **Working** | 1080×2280 (`nt36672ah`) via Wayland/HWC (`lipstick` active, `WANT_ADRENO_QUIRKS`). Notch cutout (`[[335, 0, 410, 82]]`), rounded corners (`silica-configs.txt`), and gamma 1.7 ALS curve (`20als-defaults.ini`). |
+| **Touch & DT2W** | **Working** | `NVTCapacitiveTouchScreen` (`event1`). `/proc/tpd_gesture=1`; `0002-touchscreen-nvt36xxx-dt2w-gesture.patch` remaps `GESTURE_EVENT_DOUBLE_CLICK` → `KEY_POWER` with `gesture_mode = 0x1FF`. MCE `doubletap/mode=1`. |
+| **Audio** | **Working** | PulseAudio active with `sink.primary_output`, `sink.deep_buffer`, and `source.primary_input` (`module-droid-card.c`, `s16le 2ch 48000Hz`). Headset Jack & Button Jack (`event6`/`event7`) supported. |
+| **Calls / SMS (Dual-SIM)** | **Working** | Dual-SIM via `qcrild` + `qcrild -c 2`, `ofono` with `00-slots.conf`, `dual-sim.conf` (`ExpectSlots+=slot2`, `/ril_1`), and `qti.conf` (`radioInterface=1.4`). Both `/ril_0` and `/ril_1` online. |
+| **Mobile Data / VoLTE** | **Working** | Custom native `hybris_netd` (`android.system.net.netd@1.1::INetd`, `createOemNetwork`) running alongside `netmgrd` for `rmnet_data` routing. VoLTE/IMS availability may vary by carrier profile. |
+| **Wi-Fi** | **Working** | `QCA_CLD_WLAN` / `ICNSS` (`wlan0` up & connected; `wlan1` down & blacklisted in `00-blacklist-wlan1.conf`). |
+| **Bluetooth** | **Working** | `bluebinder` (+ `retry.conf`) and `bluetooth` active with `bt_power` and `hci0`. |
+| **GPS / GNSS** | **Working** | `geoclue-provider-hybris-binder` and `geoclue-provider-mlsdb` configured; ConnMan GPS technology active on demand. |
+| **Camera** | **Working** | `android.hardware.camera.provider@2.4-service`, `media.camera`, `jolla-camera`, and `jolla-camera-lockscreen` active with IMX486 blobs (`droidmedia` / `gstreamer1.0-droid`). |
+| **Fingerprint** | **Working** | `/dev/focaltech_fp`, `/dev/fpsdev0`, `cdfinger_input` (`event2`), `android.hardware.biometrics.fingerprint@2.1-service_asus`, `sailfish-fpd`, `fpslave`, and `encsfa-fpd` running. |
+| **Sensors** | **Working** | `sensorfwd`, `android.hardware.sensors@1.0-service`, `sensors.qti`; `stk3x3x-light` (`event3`) and `stk3x3x-proximity` (`event4`) under `/sys/class/sensors/`. |
+| **USB / MTP / RNDIS** | **Working** | `usb-moded` (`developer_mode`, `mtp_mode`, `charging_only`). Live `rndis0` (`192.168.2.15/24`) works over `rndis_bam.rndis` (`ncm.0`, `ffs.mtp`, `ffs.adb`, `mtp.gs0`, `ptp.gs1` available) with SSH (`22`). |
+| **Battery & Charging** | **Working** | PM660 DT confirmed `qcom,fg-cutoff-voltage = 3200` (`0x0c80`), `qcom,fg-empty-voltage = 2800` (`0x0af0`), `health=Good`, `charge_full=4884000`. |
+| **LEDs / Torch / Vibrator** | **Working** | `vibrator` (`android.hardware.vibrator.IVibrator/default`), `led:torch_0/1/2`, `led:flash_0/1/2`, `torch-light0`, `subtorch-light0`, `red`/`green`/`blue`, `lcd-backlight`, `wled`. |
+| **Waydroid** | **Working** | `HALIUM_11`, Android **11** (`lineage_waydroid_arm64-userdebug 11 RQ3A.211001.001`, `18.1-20250627-GAPPS-waydroid_arm64`), `binder_protocol=aidl3`, `puddlejumper` devices. Includes `WaydroidFixedVolume.apk` (`config_useFixedVolume`) at `/var/lib/waydroid/overlay/system/product/overlay/WaydroidFixedVolume/WaydroidFixedVolume.apk`. |
+| **Glass Studio UI** | **Working** | Custom `Sailfish.Glass` QML module, compiled `sailfish-glass-ui` app, Jolla Settings plugin, dconf defaults, and verified Lipstick blur patches (pulled clean from the live device — 0 escaped quotes). |
 
 ---
 
-## Key Fixes & Architectural Enhancements
+## Downloads & Releases
 
-### 1. Battery % Cliff Drop & Premature Shutdown Fix (3200 mV Cutoff)
-- **Problem**: When using newly manufactured replacement battery cells, the phone would suddenly drop from ~30% to 0% and shut down, yet immediately read ~34% once connected to a charger.
-- **Root Cause**: Replacement aftermarket cells exhibit slightly higher equivalent series resistance (ESR ~214–280 mΩ). Under dynamic loads (modem bursts, CPU governor spikes up to 1.5–2.0 A), instantaneous $I \times R$ voltage sag tripped the Qualcomm PM660 fuel gauge's conservative software cutoff (`qcom,fg-cutoff-voltage = <3400>;`).
-- **Fix**: Lowered the cutoff voltage in the device tree overlay from 3400 mV to 3200 mV ([msm-pm660-overlay.dtsi](kernel-patches/0001-battery-pm660-lower-cutoff-voltage.patch)):
-  ```dts
-  &pm660_fg {
-      qcom,fg-cutoff-voltage = <3200>;
-      qcom,fg-empty-voltage = <2800>;
-  };
-  ```
-  This allows the PM660 fuel gauge algorithm to track the full electrochemical discharge curve without dropping prematurely to 0%.
+- **Releases Page:** <https://github.com/ajaysinha990/sailfishos-X01BD/releases>
+- **Latest Release Tag:** [`v5.1.0.11-X01BD`](https://github.com/ajaysinha990/sailfishos-X01BD/releases/tag/v5.1.0.11-X01BD)
 
-### 2. Early Sailfish OS Boot Splash (Linux Framebuffer Takeover)
-- **Problem**: The stock ASUS boot logo remained on the screen for the entire Linux and Sailfish OS initialization phase until Lipstick started up. Modifying the early ABL splash risked bricking the cryptographically signed bootloader (`abl` partition `mmcblk0p27`).
-- **Fix**: Implemented a lightweight, statically linked boot splash utility in C ([fb_splash.c](bootsplash/fb_splash.c)) compiled against NDK r21 Clang with `compiler-rt`.
-  - Directly opens `/dev/fb0` and allocates an ION framebuffer surface.
-  - Automatically matches the native panel geometry: 1080 x 2280 @ 32bpp, with proper 4352-byte stride handling.
-  - Decompresses and displays the native Sailfish OS logo from `/bootsplash.gz` early in the initrd sequence before Android HAL or Lipstick launches.
-  - Keeps the logo cleanly centered until Lipstick and the Android Hardware Composer take over the display surface.
-
-### 3. Glass Studio (Frosted Glass UI & Compositor Shaders)
-- **Architecture**:
-  - `Sailfish.Glass` QML Module ([QML/](glass-studio/QML/)): A centralized singleton (`GlassStyle.qml`) dynamic bridge connected to dconf (`/desktop/lipstick-jolla-home/glass/`), and reusable `GlassCard.qml` surface elements with configurable sheen, tint, and border glows.
-  - **Compositor Blur Integration** ([lipstick-patches/](glass-studio/lipstick-patches/)): Patched `/usr/share/lipstick-jolla-home-qt5/compositor.qml` to connect `volumeBarVisible` and `notificationPreviewVisible` to `homeBlurSource`, providing real-time hardware-accelerated background blur behind overlays.
-  - **Glass Studio Application & Settings Plugin** ([app/](glass-studio/app/) & [settings-plugin/](glass-studio/settings-plugin/)): An interactive configuration suite and Jolla Settings entry allowing live adjustment of:
-    - Master Glass Theme toggle
-    - Backdrop Opacity (15% to 92%)
-    - Card Opacity (15% to 92%)
-    - GPU Blur Strength (30% to 150%)
-    - Glass Edge Sheen & Border Intensity
-    - Corner Radius (6 px to 36 px)
-    - One-tap presets (Frost, Aqua, Minimal, High Contrast)
-
-### 4. Mobile Data & QTI RIL Routing (`hybris_netd`)
-- **Problem**: In Android 11 (LineageOS 18.1), Qualcomm's proprietary telephony daemon (`netmgrd`) requires communication with Android's `netd` HIDL service (`android.system.net.netd@1.1::INetd`). Without a running Netd broker, cellular data calls stall and fail to establish route tables.
-- **Fix**: Authored a custom, lightweight C++ HIDL service ([hybris_netd.cpp](droid-configs/sparse/usr/libexec/droid-hybris/system/bin/hybris_netd.cpp)):
-  - Registers `android.system.net.netd@1.1::INetd` on the Android HIDL bus.
-  - Fulfills `createOemNetwork` requests with valid OEM network IDs and firewall marks (`fwmark`).
-  - Allows `netmgrd` and `rmnet_data` interfaces to establish cellular packet connections seamlessly while leaving Linux network routing to ConnMan.
-
-### 5. Double Tap to Wake (DT2W)
-- **Problem**: The Novatek `nt36xxx` touchscreen driver originally broadcast gesture events as `KEY_WAKEUP`, which Sailfish OS's MCE daemon does not treat as a display wake trigger without custom wake lock policies.
-- **Fix**: Patched [nt36xxx.c](kernel-patches/0002-touchscreen-nvt36xxx-dt2w-gesture.patch) to remap double-tap gesture events directly to standard `KEY_POWER` and initialize `gesture_mode = 0x1FF`. Added MCE rules in `droid-configs/sparse/etc/mce/60-doubletap.conf` for rock-solid wake behavior.
-
-### 6. Waydroid Fixed Volume RRO Overlay
-- **Problem**: When playing media inside the Waydroid Android container, volume changes adjusted both the internal Android software mixer and Sailfish's PulseAudio master volume, resulting in non-linear attenuation and clipping.
-- **Fix**: Built and deployed a runtime resource overlay (`WaydroidFixedVolume.apk` via [build_fixed_vol_rro.py](waydroid/build_fixed_vol_rro.py)) targeting `framework-res`:
-  - Enforces `config_useFixedVolume = true`.
-  - Android output remains at unity gain (1.0), delegating hardware volume scaling entirely to Sailfish OS's PulseAudio pipeline.
-
----
-
-## Repository Structure
-
-```
-.
-├── bootsplash/                # Linux early framebuffer boot splash
-│   ├── bootsplash.gz         # Native 1080x2280 Sailfish OS logo payload
-│   ├── fb_splash.c           # High-performance C framebuffer painter
-│   ├── fb_splash             # Precompiled aarch64 static binary
-│   └── sailfish_bootsplash_preview.png
-├── device/                   # LineageOS 18.1 device tree for ASUS X01BD
-│   ├── BoardConfig.mk        # Hybris configuration and partition definitions
-│   ├── device.mk             # Device makefile
-│   └── rootdir/              # Device init scripts and thermal engine configs
-├── droid-configs/            # Sailfish OS device configuration RPM package
-│   ├── patterns/             # Device adaptation package patterns
-│   ├── rpm/                  # RPM packaging specs
-│   └── sparse/               # Rootfs overrides (ofono, connman, mce, pulse, hybris_netd)
-├── glass-studio/             # Liquid Glass UI theme & settings suite
-│   ├── app/                  # Standalone Glass Studio app
-│   ├── dconf/                # Default dconf schema configurations
-│   ├── lipstick-patches/     # Compositor and UI frosted-glass patches
-│   ├── QML/                  # Sailfish.Glass reusable QML plugin components
-│   └── settings-plugin/      # Jolla Settings integration
-├── kernel-patches/           # Custom kernel patches & defconfig
-│   ├── 0001-battery-pm660-lower-cutoff-voltage.patch
-│   ├── 0002-touchscreen-nvt36xxx-dt2w-gesture.patch
-│   ├── 0003-defconfig-X01BD-sailfish-waydroid.patch
-│   └── X01BD_defconfig       # Complete optimized Linux 4.4 kernel config
-├── kickstarts/               # Jolla kickstart files for building rootfs images
-│   └── Jolla-@RELEASE@-X01BD-@ARCH@.ks
-├── rpm/                      # Hal and hal-version RPM build specifications
-│   ├── droid-hal-X01BD.spec
-│   └── droid-hal-version-X01BD.spec
-└── waydroid/                 # Waydroid fixes & audio overlays
-    ├── build_fixed_vol_rro.py
-    └── WaydroidFixedVolume.apk
-```
-
----
-
-## Downloads & Release Artifacts
-
-| Artifact | File Name | Size | SHA256 Checksum |
+| Artifact | Size | SHA-256 | MD5 |
 | :--- | :--- | :--- | :--- |
-| **Recovery Flashable Zip** | `sailfishos-X01BD-5.1.0.11-recovery-flashable.zip` | ~539 MB | `ce563db544510bd6ea1450571388aab04159bb5d0d2b00e1235345944d20a405` |
-| **Standalone Boot Image** | `boot.img` | 15 MB | `33bdf3d4185441fe0526de5f4ee111b47600d7adb06d0fd68602f9fad7b32ce2` |
+| [`sailfishos-X01BD-5.1.0.11-recovery-flashable.zip`](https://github.com/ajaysinha990/sailfishos-X01BD/releases/download/v5.1.0.11-X01BD/sailfishos-X01BD-5.1.0.11-recovery-flashable.zip) | 575,871,143 B (~549.2 MiB) | `38a51b193abf20798f733d43ee444972b26665149a7d8b3ba9e13f9e83bf37b1` | `3758c1e0ebc74ece0749ab3b3d90136b` |
+| [`final_boot.img`](https://github.com/ajaysinha990/sailfishos-X01BD/releases/download/v5.1.0.11-X01BD/final_boot.img) (label: `boot.img`) | 14,770,176 B (~14.1 MiB) | `33bdf3d4185441fe0526de5f4ee111b47600d7adb06d0fd68602f9fad7b32ce2` | `3c674c6a8ffdbf54ecbab08fd2830ad9` |
+| [`lineage-18.1-20261001-microG-X01BD.zip`](https://download.lineage.microg.org/X01BD/lineage-18.1-20261001-microG-X01BD.zip) *(external base ROM)* | 957,476,107 B (~913.1 MiB) | `5ef533c684a357fedd42af18bc11fa342094011cf01d26b7d2831e200d0ccc25` | — |
 
 ---
 
-## Flashing & Installation Guide
+## Installation Instructions
+
+Verified against `META-INF/com/google/android/update-binary` inside `sailfishos-X01BD-5.1.0.11-recovery-flashable.zip` and live mount units (`system_root.mount`, `system.mount`).
 
 ### Prerequisites
-1. **Unlocked Bootloader**: Ensure your ASUS Zenfone Max Pro M2 bootloader is unlocked.
-2. **Recovery**: TWRP 3.5+, OrangeFox, or PitchBlack Recovery (PBRP) installed.
-3. **Stock Firmware Base**: Ensure your device has stock ASUS firmware (Version `WW-17.2018.2012.438` or `087`) on the underlying partitions for modem, DSP, and bootloader firmware.
-4. **LineageOS 18.1 Base**: A compatible LineageOS 18.1 (`Android 11`) build flashed to provide the `/vendor` and base hal layer.
 
-### One-Step Recovery Installation
-1. Boot into recovery (Hold **Volume Down + Power**).
-2. Perform a **Wipe**:
+1. **Unlocked bootloader** on ASUS ZenFone Max Pro M2 (`X01BD` / `ASUS_X01BD` / `ASUS_X01BD_1`).
+2. **Custom recovery** supporting POSIX shell `update-binary` scripts — tested on **`TWRP 3.7.0_12-1`** (4.19 kernel build by SonicBSV); also compatible with OrangeFox / PBRP.
+3. **Stock ASUS firmware & modem** on underlying partitions:
+   - **Live working device runs:** `SDM660.LA.3.0-30092-STD.PROD-1.193801.1` (`2020-08-26`, modem `MPSS.AT.3.1-00784-SDM660_GEN_PACK-1`, vendor security patch `2020-12-05`).
+   - Minimum listed in `device/board-info.txt`: `16.2017.1908.070` / `2019-09-03 16:24:00`.
+4. **LineageOS 18.1 (Android 11) base zip** for `X01BD` — populates `/system` (mounted read-only `ext4` from `/dev/disk/by-partlabel/system`) and `/vendor`.
+5. **Unencrypted `/data`** formatted as `ext4` (the installer also attempts `f2fs` fallback, and recommends `ext4`).
+6. **Back up your data** before wiping/formatting.
+
+### Step-by-Step Flashing (Recovery)
+
+1. Boot into recovery (**Volume Down + Power**).
+2. **Wipe / Format:**
    - Wipe `System`, `Vendor`, `Data`, `Cache`, and `Dalvik / ART Cache`.
-   - *(Recommended for first install)*: Select **Format Data** (type `yes`) to ensure clean unencrypted `ext4` storage.
-3. Flash the **LineageOS 18.1** base zip (to populate `/system` and `/vendor`).
-4. Flash **`sailfishos-X01BD-5.1.0.11-recovery-flashable.zip`**:
-   - In TWRP, tap **Install** -> Select `sailfishos-X01BD-5.1.0.11-recovery-flashable.zip`.
-   - Swipe to confirm flash.
-   - The universal update-binary will automatically extract the complete configured rootfs into `/data/.stowaways/sailfishos`, setup mount points, and flash `boot.img` (including bootsplash and battery fixes) to `/dev/block/bootdevice/by-name/boot`.
-5. Reboot to System. The device will display the initial ASUS splash for ~3 seconds, followed immediately by the native Sailfish OS boot splash, leading straight into the setup wizard and lockscreen.
+   - For a clean first install, run **Format Data** (type `yes`) so `/data` is unencrypted `ext4`.
+3. **Flash the LineageOS 18.1 base zip** (populates `/system` and `/vendor`).
+   - `[TODO]` Confirm whether rebooting back into recovery is needed after Format Data / LineageOS flash.
+4. **Push and flash the Sailfish OS zip:**
+   ```bash
+   adb push sailfishos-X01BD-5.1.0.11-recovery-flashable.zip /sdcard/
+   ```
+   In recovery, select **Install** → `sailfishos-X01BD-5.1.0.11-recovery-flashable.zip` → swipe to flash.
+5. **What the installer does (`update-binary`):**
+   - Portable `#!/sbin/sh` script (avoids `SIGBUS` / `signal: 7` seen with compiled ELF updater binaries in TWRP).
+   - Checks `ro.product.device` / `ro.build.product` / `ro.product.vendor.device` (warns on mismatch).
+   - Mounts `/dev/block/bootdevice/by-name/userdata` at `/data` (`ext4`, fallback `f2fs`).
+   - Clears `/data/.stowaways/sailfishos`, extracts `sailfishos-rootfs.tar.gz` into `/data/.stowaways/sailfishos` (streaming pipe with `/data/sailfishos-rootfs.tar.gz` buffered fallback), and creates `system/` and `vendor/` (`0755`).
+   - Flashes `boot.img` to `/dev/block/bootdevice/by-name/boot` (fallback `/dev/block/mmcblk0p12`).
+   - Runs `sync` and unmounts `/data`.
+6. **Reboot to System.**
+   - Boot sequence: signed ABL ASUS logo (~3 s) → `fb_splash` centered Sailfish OS logo → Lipstick setup wizard / lockscreen.
 
 ---
 
-## Building From Source (HADK Guide)
+## Building from Source (HADK)
 
-### 1. Set Up the Build Environment
-Set up the Sailfish OS Hardware Adaptation Development Kit (HADK) container following the official Jolla documentation:
-```bash
-export RELEASE=5.1.0.11
-export ARCH=aarch64
-export DEVICE=X01BD
-export VENDOR=asus
+This repository holds the adaptation tree, kernel patches, RPM specs, kickstart, and add-ons — not full LineageOS or kernel source trees.
+
+### Repository Layout
+
+```text
+.
+├── bootsplash/        # Early initrd framebuffer splash (fb_splash.c, prebuilt aarch64 binary, bootsplash.gz, preview PNG)
+├── device/            # LineageOS 18.1 device/asus/X01BD tree (BoardConfig.mk, device.mk, overlays, rootdir, manifest.xml)
+├── droid-configs/     # droid-config-X01BD.spec, RPM patterns, and sparse/ rootfs overrides (ofono incl. dual-sim.conf, connman, mce, pulse, systemd, hybris_netd)
+├── glass-studio/      # Clean Sailfish.Glass QML module, compiled sailfish-glass-ui app, Jolla Settings plugin, dconf defaults, verified lipstick patches
+├── kernel-patches/    # 3 patches (PM660 3200 mV cutoff, NVT DT2W, defconfig) + X01BD_defconfig
+├── kickstarts/        # Jolla-@RELEASE@-X01BD-@ARCH@.ks
+├── rpm/               # droid-hal-X01BD.spec and droid-hal-version-X01BD.spec
+├── waydroid/          # WaydroidFixedVolume.apk and build_fixed_vol_rro.py
+└── docs/              # Community announcement drafts (COMMUNITY_POSTS.md)
 ```
 
-### 2. Sync Android Base Tree
-```bash
-mkdir -p ~/hadk/android && cd ~/hadk/android
-repo init -u https://github.com/LineageOS/android.git -b lineage-18.1
-git clone https://github.com/ajaysinha990/sailfishos-X01BD.git device/asus/X01BD
-repo sync -c -j$(nproc)
-```
+### Build Summary
 
-### 3. Build Kernel & HAL
-```bash
-source build/envsetup.sh
-breakfast lineage_X01BD-userdebug
-make -j$(nproc) hybris-hal
-```
-
-### 4. Build Sailfish Packages
-Enter the Platform SDK chroot:
-```bash
-sfos-chroot
-cd ~/hadk/
-rpm/dhd/helpers/build_packages.sh --hal
-rpm/dhd/helpers/build_packages.sh --configs
-rpm/dhd/helpers/build_packages.sh --mw
-```
-
-### 5. Generate Rootfs Image
-```bash
-cd ~/hadk/
-sudo mic create fs --record-pkgs --pkgmgr=zypp \
-    --arch=aarch64 \
-    --tokenmap=ARCH:aarch64,RELEASE:$RELEASE,DEVICE:$DEVICE,PORT_ARCH:aarch64 \
-    kickstarts/Jolla-$RELEASE-$DEVICE-aarch64.ks
-```
+1. Set target environment (see official Sailfish OS [HADK](https://docs.sailfishos.org/Develop/HADK/) docs):
+   ```bash
+   export RELEASE=5.1.0.11
+   export ARCH=aarch64
+   export DEVICE=X01BD
+   export VENDOR=asus
+   ```
+2. Sync LineageOS 18.1 (`https://github.com/LineageOS/android.git`, `-b lineage-18.1`), `android_device_asus_sdm660-common` (`device/lineage.dependencies`), and kernel `https://github.com/LineageOS/android_kernel_asus_sdm660` (`lineage-18.1`). Place `device/` at `device/asus/X01BD` and apply `kernel-patches/0001`–`0003`. `[TODO]` Document `vendor/asus/X01BD` source or extraction via `device/extract-files.sh`.
+3. Build `hybris-hal` with `lunch lineage_X01BD-userdebug` (`rpm/droid-hal-X01BD.spec`).
+4. Build Sailfish RPM packages in the Platform SDK chroot using `rpm/droid-hal-X01BD.spec`, `rpm/droid-hal-version-X01BD.spec`, and `droid-configs/rpm/droid-config-X01BD.spec`.
+5. Build the rootfs image using `mic` and `kickstarts/Jolla-@RELEASE@-X01BD-@ARCH@.ks`.
+6. `[TODO]` Commit the `bootsplash` initrd rebuild script and recovery zip packaging script if reproducible builds from git are desired.
 
 ---
 
-## Enabling Glass Studio & Liquid UI
-Once booted into Sailfish OS:
-1. Open the **Settings** app.
-2. Scroll to the **Glass Studio** entry (or launch the **Glass Studio** app from the app grid).
-3. Toggle **Enable Frosted Glass** to activate the real-time compositor blur and translucent cards across the launcher folders, volume bar, notification banners, and events view.
-4. Customize blur strength and backdrop opacity to your preference.
+## Known Issues & Troubleshooting
+
+- **Early ~3 s ASUS logo:** Hardcoded in the signed `abl` partition; only the Linux/initrd handoff is replaced by `bootsplash/fb_splash` to avoid bricking.
+- **SELinux runs permissive:** Confirmed live (`/sys/fs/selinux/enforce = 0`); `fix-kmsg.conf` loads `precompiled_sepolicy` and sets permissive mode.
+- **Fingerprint HAL version naming:** `device/manifest.xml` (`vendor.focaltech.fingerprint@1.0`), `proprietary-files.txt` / live binary (`android.hardware.biometrics.fingerprint@2.1-service_asus`), and the patterns comment (`@2.2`) use different version labels, though the stack runs live.
+- **Waydroid image not bundled in zip:** Waydroid uses `HALIUM_11` Android 11 images under `/etc/waydroid-extra/images/` (`lineage_waydroid_arm64` GAPPS, `puddlejumper`/`aidl3`). `[TODO]` Document Waydroid installation commands.
+- **Battery cliff drops on aftermarket cells:** Fixed via `0001-battery-pm660-lower-cutoff-voltage.patch` (`3400` mV → `3200` mV), verified live in `/sys/firmware/devicetree/base/.../qcom,fg-cutoff-voltage`.
+- **Updated release zip:** The rebuilt `sailfishos-X01BD-5.1.0.11-recovery-flashable.zip` (`sha256: 38a51b19...`) includes the clean `glass-studio/` files, `dual-sim.conf`, and fixed `WaydroidFixedVolume.apk` overlay path.
+- **Waydroid build script paths:** `waydroid/build_fixed_vol_rro.py` contains hard-coded local scratch paths if rebuilding the RRO APK from source.
 
 ---
 
-## Authors & Acknowledgments
+## Credits & License
 
-- **Port Author**: Ajay Sinha ([@ajaysinha990](https://github.com/ajaysinha990))
-- **Jolla & Sailfish OS Community**: For the HADK documentation, libhybris, and Silica framework.
-- **LineageOS Contributors**: For the Android 11 base device tree and kernel sources for Snapdragon 660.
-- **Waydroid Project**: For LXC Android container runtime and integration.
+### Contributors & Upstream Credits
 
----
+Git commit history in this repository contains commits by:
 
-## License
+- **Ajay Sinha** (`@ajaysinha990`) — port maintainer, kernel patches, `hybris_netd`, `bootsplash`, Glass Studio, Waydroid overlay, and release packaging.
 
-- Kernel and device adaptations are released under the **GPLv2** / **Apache 2.0** licenses according to their respective upstream components.
-- Glass Studio components and custom QML modules are licensed under the **MIT License**.
+File copyright headers and dependencies credit:
+
+- **The LineageOS Project** — `device/asus/X01BD` (`lineage-18.1`), `android_device_asus_sdm660-common`, and `android_kernel_asus_sdm660` (`lineage-18.1`).
+- **The Linux Foundation** — `device/manifest.xml`, `device/rootdir/etc/init.device.rc`, `audio_policy_configuration.xml`.
+- **The Android Open Source Project (AOSP)** — device overlays and `audio_policy_configuration.xml`.
+- **Jolla / Sailfish OS / Mer & Nemo Mobile** — HADK, Platform SDK, `libhybris`, `droid-hal-device`, `droid-configs-device`, and `nemo:/devel:/hw:/common` repositories.
+- **Waydroid Project** — Android 11 container runtime (`HALIUM_11`).
+- `[TODO]` Add credits for any other SDM660 Sailfish OS porters you consulted.
+
+### License
+
+- Original port code (`bootsplash/`, `hybris_netd.cpp`, `glass-studio/` QML, `waydroid/build_fixed_vol_rro.py`) is licensed under the **MIT License** — see [`LICENSE`](LICENSE) and SPDX headers in each source file.
+- Upstream/third-party files keep their original licenses: `Apache-2.0` (`device/` LineageOS files), BSD 3-Clause (`manifest.xml`, `init.device.rc`), and **GPL-2.0-only** for Linux kernel patches (`kernel-patches/*.patch`, matching `LineageOS/android_kernel_asus_sdm660`).

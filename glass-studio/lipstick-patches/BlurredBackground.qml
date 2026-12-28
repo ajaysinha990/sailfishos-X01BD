@@ -3,7 +3,7 @@ import Sailfish.Silica 1.0
 import Sailfish.Silica.Background 1.0
 import Sailfish.Glass 1.0
 import org.nemomobile.lipstick 0.1
-import \"materials\" as M
+import "materials" as M
 
 Background {
     id: background

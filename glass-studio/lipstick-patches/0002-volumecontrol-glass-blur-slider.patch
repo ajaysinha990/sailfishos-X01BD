@@ -1,14 +1,15 @@
 --- a/usr/share/lipstick-jolla-home-qt5/volumecontrol/VolumeControl.qml
 +++ b/usr/share/lipstick-jolla-home-qt5/volumecontrol/VolumeControl.qml
-@@ -13,6 +13,7 @@
+@@ -13,6 +13,8 @@
  import com.jolla.lipstick 0.1
  import QtFeedback 5.0
  import "../systemwindow"
 +import "../backgrounds"
++import Sailfish.Glass 1.0
  
  SystemWindow {
      id: volumeBar
-@@ -58,12 +59,10 @@
+@@ -58,12 +60,10 @@
          }
      }
  
@@ -24,7 +25,7 @@
  
      Behavior on _foregroundColor { ColorAnimation { } }
      Behavior on _backgroundColor { ColorAnimation { } }
-@@ -78,6 +77,7 @@
+@@ -78,6 +78,7 @@
  
      Component.onCompleted: {
          Lipstick.compositor.volumeWarningVisible = Qt.binding(function (){ return loader.active })
@@ -32,7 +33,7 @@
      }
  
      ProfileControl {
-@@ -132,14 +132,20 @@
+@@ -132,11 +133,18 @@
                  + (Screen.hasCutouts && Lipstick.compositor.topmostWindowOrientation === Qt.PortraitOrientation
                     ? Screen.topCutout.height : 0)
          y: -height
@@ -43,20 +44,18 @@
              anchors.fill: parent
 -            color: Theme.overlayBackgroundColor
 -            opacity: Theme.opacityOverlay
-+            color: Theme.rgba(Theme.overlayBackgroundColor, 0.34)
-         }
- 
-         Rectangle {
++            color: GlassStyle.enabled ? Theme.rgba(Theme.overlayBackgroundColor, GlassStyle.backdropOpacity) : Theme.rgba(Theme.overlayBackgroundColor, Theme.opacityOverlay)
++        }
++
++        Rectangle {
 +            anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
 +            height: Math.max(1, Math.round(Theme.pixelRatio))
-+            color: Theme.rgba(Theme.primaryColor, 0.16)
++            visible: GlassStyle.enabled && GlassStyle.borderIntensity > 0.02
++            color: Theme.rgba(Theme.primaryColor, 0.24 * GlassStyle.borderIntensity)
          }
  
          Rectangle {
-             id: volumeRect
- 
-             objectName: "volumeRect"
-@@ -171,17 +177,32 @@
+@@ -171,17 +179,39 @@
                  topMargin: Theme.paddingSmall/2
                  bottom: parent.bottom
                  bottomMargin: Theme.paddingSmall/2
@@ -64,10 +63,13 @@
              }
  
 -            width: volumeArea.width * widthFraction
-+            x: -Theme.paddingSmall
-+            width: widthFraction > 0.001 ? (volumeArea.width * widthFraction + Theme.paddingSmall) : 0
-+            radius: Theme.paddingSmall
-+            visible: width > Theme.paddingSmall
++            property real _pillRadius: GlassStyle.enabled
++                                       ? Math.min(height / 2, Math.max(Theme.paddingSmall, GlassStyle.cornerRadius * 0.65))
++                                       : 0
++            x: -_pillRadius
++            width: widthFraction > 0.001 ? (volumeArea.width * widthFraction + _pillRadius) : 0
++            radius: _pillRadius
++            visible: width > _pillRadius
 +            clip: true
  
              Behavior on widthFraction {
@@ -76,17 +78,23 @@
              }
  
 -            color: _backgroundColor
-+            color: Qt.rgba(_backgroundColor.r, _backgroundColor.g, _backgroundColor.b, 0.38)
-+            border.width: Math.max(1, Math.round(Theme.pixelRatio))
-+            border.color: Qt.rgba(_backgroundColor.r, _backgroundColor.g, _backgroundColor.b, 0.68)
++            color: Qt.rgba(_backgroundColor.r, _backgroundColor.g, _backgroundColor.b,
++                           GlassStyle.enabled ? GlassStyle.cardOpacity : 0.85)
++            border.width: GlassStyle.enabled && GlassStyle.borderIntensity > 0.02
++                          ? Math.max(1, Math.round(Theme.pixelRatio)) : 0
++            border.color: Qt.rgba(_backgroundColor.r, _backgroundColor.g, _backgroundColor.b,
++                                  Math.min(0.95, 0.35 + 0.58 * GlassStyle.borderIntensity))
 +
 +            Rectangle {
 +                anchors.fill: parent
 +                radius: parent.radius
++                visible: GlassStyle.enabled && GlassStyle.borderIntensity > 0.02
 +                gradient: Gradient {
-+                    GradientStop { position: 0.0; color: Theme.rgba("#ffffff", 0.22) }
-+                    GradientStop { position: 0.45; color: Theme.rgba("#ffffff", 0.05) }
-+                    GradientStop { position: 1.0; color: Theme.rgba("#000000", 0.08) }
++                    GradientStop { position: 0.0; color: Theme.rgba("#ffffff", 0.26 * GlassStyle.borderIntensity) }
++                    GradientStop { position: 0.45; color: Theme.rgba("#ffffff", 0.06 * GlassStyle.borderIntensity) }
++                    GradientStop { position: 1.0; color: Theme.rgba("#000000", 0.10 * GlassStyle.borderIntensity) }
 +                }
 +            }
          }
+ 
+         Item {

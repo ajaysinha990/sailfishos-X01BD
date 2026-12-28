@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ajay Sinha
+// SPDX-License-Identifier: MIT
+
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import Sailfish.Glass 1.0
@@ -9,21 +12,21 @@ Page {
 
     allowedOrientations: Orientation.All
 
-    ConfigurationValue { id: cfgEnabled; key: \"/desktop/lipstick-jolla-home/glass/enabled\"; defaultValue: true }
-    ConfigurationValue { id: cfgBackdrop; key: \"/desktop/lipstick-jolla-home/glass/backdrop_opacity\"; defaultValue: 0.62 }
-    ConfigurationValue { id: cfgCard; key: \"/desktop/lipstick-jolla-home/glass/card_opacity\"; defaultValue: 0.56 }
-    ConfigurationValue { id: cfgBlur; key: \"/desktop/lipstick-jolla-home/glass/blur_strength\"; defaultValue: 1.0 }
-    ConfigurationValue { id: cfgBorder; key: \"/desktop/lipstick-jolla-home/glass/border_intensity\"; defaultValue: 0.72 }
-    ConfigurationValue { id: cfgRadius; key: \"/desktop/lipstick-jolla-home/glass/corner_radius\"; defaultValue: 22.0 }
+    ConfigurationValue { id: cfgEnabled; key: "/desktop/lipstick-jolla-home/glass/enabled"; defaultValue: true }
+    ConfigurationValue { id: cfgBackdrop; key: "/desktop/lipstick-jolla-home/glass/backdrop_opacity"; defaultValue: 0.62 }
+    ConfigurationValue { id: cfgCard; key: "/desktop/lipstick-jolla-home/glass/card_opacity"; defaultValue: 0.56 }
+    ConfigurationValue { id: cfgBlur; key: "/desktop/lipstick-jolla-home/glass/blur_strength"; defaultValue: 1.0 }
+    ConfigurationValue { id: cfgBorder; key: "/desktop/lipstick-jolla-home/glass/border_intensity"; defaultValue: 0.72 }
+    ConfigurationValue { id: cfgRadius; key: "/desktop/lipstick-jolla-home/glass/corner_radius"; defaultValue: 22.0 }
 
     Notification {
         id: testNotif
-        appName: \"Glass Studio\"
-        summary: \"Frosted Glass Active\"
-        body: \"Opacity \" + Math.round(cfgBackdrop.value * 100) + \"% · Blur \" + Math.round(cfgBlur.value * 100) + \"%\"
+        appName: "Glass Studio"
+        summary: "Frosted Glass Active"
+        body: "Opacity " + Math.round(cfgBackdrop.value * 100) + "% · Blur " + Math.round(cfgBlur.value * 100) + "%"
         previewSummary: summary
         previewBody: body
-        icon: \"image://theme/icon-m-display\"
+        icon: "image://theme/icon-m-display"
     }
 
     function applyPreset(en, bd, cd, bl, br, rd) {
@@ -41,11 +44,11 @@ Page {
 
         PullDownMenu {
             MenuItem {
-                text: \"Send Test Notification\"
+                text: "Send Test Notification"
                 onClicked: testNotif.publish()
             }
             MenuItem {
-                text: \"Reset Modern Defaults\"
+                text: "Reset Modern Defaults"
                 onClicked: applyPreset(true, 0.62, 0.56, 1.0, 0.72, 22.0)
             }
         }
@@ -56,8 +59,8 @@ Page {
             spacing: Theme.paddingSmall
 
             PageHeader {
-                title: \"Glass Studio\"
-                description: \"Live UI Frosted Glass & Blur\"
+                title: "Glass Studio"
+                description: "Live UI Frosted Glass & Blur"
             }
 
             // Live Interactive Preview
@@ -72,9 +75,9 @@ Page {
                     radius: Math.max(Theme.paddingMedium, GlassStyle.enabled ? GlassStyle.cornerRadius : Theme.paddingSmall)
                     clip: true
                     gradient: Gradient {
-                        GradientStop { position: 0.0; color: Qt.tint(\"#1B2A4A\", Theme.rgba(Theme.highlightColor, 0.45)) }
-                        GradientStop { position: 0.55; color: Qt.tint(\"#2E1E4E\", Theme.rgba(Theme.secondaryHighlightColor, 0.35)) }
-                        GradientStop { position: 1.0; color: \"#0F1726\" }
+                        GradientStop { position: 0.0; color: Qt.tint("#1B2A4A", Theme.rgba(Theme.highlightColor, 0.45)) }
+                        GradientStop { position: 0.55; color: Qt.tint("#2E1E4E", Theme.rgba(Theme.secondaryHighlightColor, 0.35)) }
+                        GradientStop { position: 1.0; color: "#0F1726" }
                     }
 
                     // Decorative ambient orbs behind glass
@@ -94,7 +97,7 @@ Page {
                         anchors.rightMargin: -width * 0.1
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: -height * 0.2
-                        color: Theme.rgba(\"#FF6B4A\", 0.48)
+                        color: Theme.rgba("#FF6B4A", 0.48)
                     }
 
                     // Backdrop frost layer preview
@@ -135,7 +138,7 @@ Page {
                             Label {
                                 anchors.verticalCenter: parent.verticalCenter
                                 x: Theme.paddingMedium
-                                text: \"Media Volume  68%\"
+                                text: "Media Volume  68%"
                                 font.pixelSize: Theme.fontSizeTiny
                                 color: Theme.primaryColor
                             }
@@ -161,14 +164,14 @@ Page {
                                         margins: Theme.paddingMedium
                                     }
                                     Label {
-                                        text: \"Notifications\"
+                                        text: "Notifications"
                                         font.pixelSize: Theme.fontSizeExtraSmall
                                         font.bold: true
                                         color: Theme.highlightColor
                                     }
                                     Label {
                                         width: parent.width
-                                        text: \"Frosted cards & live blur\"
+                                        text: "Frosted cards & live blur"
                                         font.pixelSize: Theme.fontSizeTiny
                                         truncationMode: TruncationMode.Fade
                                         color: Theme.primaryColor
@@ -183,13 +186,11 @@ Page {
                                 tintColor: Theme.highlightColor
                                 fillAlpha: GlassStyle.enabled ? Math.min(0.88, GlassStyle.cardOpacity * 0.90) : 0.5
                                 activeGlow: true
-                                radius: GlassStyle.enabled
-                                        ? Math.min(width / 2, Math.max(Theme.paddingMedium, GlassStyle.cornerRadius * 0.75))
-                                        : width / 2
+                                radius: width / 2
 
                                 Image {
                                     anchors.centerIn: parent
-                                    source: \"image://theme/icon-m-wlan?\" + Theme.primaryColor
+                                    source: "image://theme/icon-m-wlan?" + Theme.primaryColor
                                     width: Theme.iconSizeSmall
                                     height: Theme.iconSizeSmall
                                 }
@@ -201,8 +202,8 @@ Page {
 
             TextSwitch {
                 id: enabledSwitch
-                text: \"Modern Frosted Glass UI\"
-                description: \"Applies live frosted glass, rounded cards, and specular borders across Volume, Top Menu, Switcher, and Notification Panel\"
+                text: "Modern Frosted Glass UI"
+                description: "Applies live frosted glass, rounded cards, and specular borders across Volume, Top Menu, Switcher, and Notification Panel"
                 checked: cfgEnabled.value
                 onClicked: cfgEnabled.value = checked
                 Connections {
@@ -211,7 +212,7 @@ Page {
                 }
             }
 
-            SectionHeader { text: \"Presets\" }
+            SectionHeader { text: "Presets" }
 
             Grid {
                 width: parent.width - 2 * Theme.horizontalPageMargin
@@ -222,36 +223,36 @@ Page {
 
                 Button {
                     width: (parent.width - parent.columnSpacing) / 2
-                    text: \"Frosted\"
+                    text: "Frosted"
                     onClicked: applyPreset(true, 0.62, 0.56, 1.0, 0.72, 22.0)
                 }
                 Button {
                     width: (parent.width - parent.columnSpacing) / 2
-                    text: \"Deep Matte\"
+                    text: "Deep Matte"
                     onClicked: applyPreset(true, 0.78, 0.70, 1.25, 0.80, 22.0)
                 }
                 Button {
                     width: (parent.width - parent.columnSpacing) / 2
-                    text: \"Airy Glass\"
+                    text: "Airy Glass"
                     onClicked: applyPreset(true, 0.42, 0.40, 0.90, 0.65, 26.0)
                 }
                 Button {
                     width: (parent.width - parent.columnSpacing) / 2
-                    text: \"Classic UI\"
+                    text: "Classic UI"
                     onClicked: cfgEnabled.value = false
                 }
             }
 
-            SectionHeader { text: \"Frosted Glass Controls\" }
+            SectionHeader { text: "Frosted Glass Controls" }
 
             Slider {
                 id: backdropSlider
                 width: parent.width
-                label: \"Backdrop Frosted Opacity\"
+                label: "Backdrop Frosted Opacity"
                 minimumValue: 0.15
                 maximumValue: 0.92
                 stepSize: 0.01
-                valueText: Math.round(sliderValue * 100) + \"%\"
+                valueText: Math.round(sliderValue * 100) + "%"
                 Component.onCompleted: value = cfgBackdrop.value
                 onSliderValueChanged: if (pressed) cfgBackdrop.value = Math.round(sliderValue * 100) / 100
                 onValueChanged: if (Math.abs(value - cfgBackdrop.value) > 0.005) cfgBackdrop.value = Math.round(value * 100) / 100
@@ -264,11 +265,11 @@ Page {
             Slider {
                 id: cardSlider
                 width: parent.width
-                label: \"Slider & Card Glass Opacity\"
+                label: "Slider & Card Glass Opacity"
                 minimumValue: 0.15
                 maximumValue: 0.92
                 stepSize: 0.01
-                valueText: Math.round(sliderValue * 100) + \"%\"
+                valueText: Math.round(sliderValue * 100) + "%"
                 Component.onCompleted: value = cfgCard.value
                 onSliderValueChanged: if (pressed) cfgCard.value = Math.round(sliderValue * 100) / 100
                 onValueChanged: if (Math.abs(value - cfgCard.value) > 0.005) cfgCard.value = Math.round(value * 100) / 100
@@ -281,11 +282,11 @@ Page {
             Slider {
                 id: blurSlider
                 width: parent.width
-                label: \"Blur Strength\"
+                label: "Blur Strength"
                 minimumValue: 0.30
                 maximumValue: 1.50
                 stepSize: 0.05
-                valueText: Math.round(sliderValue * 100) + \"%\"
+                valueText: Math.round(sliderValue * 100) + "%"
                 Component.onCompleted: value = cfgBlur.value
                 onSliderValueChanged: if (pressed) cfgBlur.value = Math.round(sliderValue * 100) / 100
                 onValueChanged: if (Math.abs(value - cfgBlur.value) > 0.01) cfgBlur.value = Math.round(value * 100) / 100
@@ -298,11 +299,11 @@ Page {
             Slider {
                 id: borderSlider
                 width: parent.width
-                label: \"Glass Edge & Highlight\"
+                label: "Glass Edge & Highlight"
                 minimumValue: 0.0
                 maximumValue: 1.0
                 stepSize: 0.02
-                valueText: Math.round(sliderValue * 100) + \"%\"
+                valueText: Math.round(sliderValue * 100) + "%"
                 Component.onCompleted: value = cfgBorder.value
                 onSliderValueChanged: if (pressed) cfgBorder.value = Math.round(sliderValue * 100) / 100
                 onValueChanged: if (Math.abs(value - cfgBorder.value) > 0.005) cfgBorder.value = Math.round(value * 100) / 100
@@ -315,11 +316,11 @@ Page {
             Slider {
                 id: radiusSlider
                 width: parent.width
-                label: \"Corner Roundness\"
+                label: "Corner Roundness"
                 minimumValue: 6
                 maximumValue: 36
                 stepSize: 1
-                valueText: Math.round(sliderValue) + \" px\"
+                valueText: Math.round(sliderValue) + " px"
                 Component.onCompleted: value = cfgRadius.value
                 onSliderValueChanged: if (pressed) cfgRadius.value = Math.round(sliderValue)
                 onValueChanged: if (Math.abs(value - cfgRadius.value) > 0.5) cfgRadius.value = Math.round(value)
@@ -334,7 +335,7 @@ Page {
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 preferredWidth: Theme.buttonWidthLarge
-                text: \"Test Notification Banner\"
+                text: "Test Notification Banner"
                 onClicked: testNotif.publish()
             }
 
@@ -344,7 +345,7 @@ Page {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
-                text: \"Tip: Press hardware Volume +/- or swipe down from the top / right edge while tuning sliders to preview changes live.\"
+                text: "Tip: Press hardware Volume +/- or swipe down from the top / right edge while tuning sliders to preview changes live."
             }
         }
     }

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ajay Sinha
+// SPDX-License-Identifier: MIT
+
 #define LOG_TAG "hybris_netd"
 
 #include <android/system/net/netd/1.1/INetd.h>

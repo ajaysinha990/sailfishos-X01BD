@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Ajay Sinha
+# SPDX-License-Identifier: MIT
 import os, struct, subprocess, zipfile
 
 PKG = "org.waydroid.overlay.fixedvolume"

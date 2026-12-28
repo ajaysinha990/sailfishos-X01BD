@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ajay Sinha
+// SPDX-License-Identifier: MIT
+
 pragma Singleton
 import QtQuick 2.6
 import Sailfish.Silica 1.0
@@ -18,27 +21,27 @@ QtObject {
     readonly property color glassBorderColor: Theme.rgba(Theme.primaryColor, 0.22 * borderIntensity)
 
     property ConfigurationValue cfgEnabled: ConfigurationValue {
-        key: \"/desktop/lipstick-jolla-home/glass/enabled\"
+        key: "/desktop/lipstick-jolla-home/glass/enabled"
         defaultValue: true
     }
     property ConfigurationValue cfgBackdropOpacity: ConfigurationValue {
-        key: \"/desktop/lipstick-jolla-home/glass/backdrop_opacity\"
+        key: "/desktop/lipstick-jolla-home/glass/backdrop_opacity"
         defaultValue: 0.62
     }
     property ConfigurationValue cfgCardOpacity: ConfigurationValue {
-        key: \"/desktop/lipstick-jolla-home/glass/card_opacity\"
+        key: "/desktop/lipstick-jolla-home/glass/card_opacity"
         defaultValue: 0.56
     }
     property ConfigurationValue cfgBlurStrength: ConfigurationValue {
-        key: \"/desktop/lipstick-jolla-home/glass/blur_strength\"
+        key: "/desktop/lipstick-jolla-home/glass/blur_strength"
         defaultValue: 1.0
     }
     property ConfigurationValue cfgBorderIntensity: ConfigurationValue {
-        key: \"/desktop/lipstick-jolla-home/glass/border_intensity\"
+        key: "/desktop/lipstick-jolla-home/glass/border_intensity"
         defaultValue: 0.72
     }
     property ConfigurationValue cfgCornerRadius: ConfigurationValue {
-        key: \"/desktop/lipstick-jolla-home/glass/corner_radius\"
+        key: "/desktop/lipstick-jolla-home/glass/corner_radius"
         defaultValue: 22.0
     }
 }
